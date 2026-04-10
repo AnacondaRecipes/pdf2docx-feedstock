@@ -21,6 +21,7 @@ requirements:
     - python
     - pip
     - setuptools
+    - wheel
   run:
     - python
     - pymupdf >=1.26.7
