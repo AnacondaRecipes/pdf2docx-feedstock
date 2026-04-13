@@ -1,0 +1,57 @@
+{% set name = "pdf2docx" %}
+{% set version = "0.5.12" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 8d227249327fe1ad898938e9873cf17d9dc86a12684987cb985b404eda4dc65d
+
+build:
+  number: 0
+  skip: true  # [py<310]
+  script: echo {{ version }} > version.txt && {{ PYTHON }} -m pip install . --no-build-isolation --no-deps -vv
+  entry_points:
+    - pdf2docx = pdf2docx.main:main
+
+requirements:
+  host:
+    - python
+    - pip
+    - setuptools
+    - wheel
+  run:
+    - python
+    - pymupdf >=1.26.7
+    - python-docx >=0.8.10
+    - fonttools >=4.24.0
+    - numpy >=1.17.2
+    - py-opencv >=4.5
+    - fire >=0.3.0
+
+test:
+  imports:
+    - pdf2docx
+  requires:
+    - pip
+  commands:
+    - pip check
+    - pdf2docx --help
+
+about:
+  home: https://artifex.com/
+  license: MIT
+  license_family: MIT
+  license_file: LICENSE
+  summary: Open source Python library converting pdf to docx.
+  description: |
+    pdf2docx is a Python library for converting PDF files to DOCX format.
+    It extracts text, images, and tables from PDF and recreates them in
+    a Word document while preserving the original layout.
+  dev_url: https://github.com/ArtifexSoftware/pdf2docx
+
+extra:
+  recipe-maintainers:
+    - AnacondaRecipes
